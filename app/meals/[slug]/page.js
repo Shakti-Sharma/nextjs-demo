@@ -1,14 +1,29 @@
 import Link from "next/link";
+import NavBar from "@/client_components/nav-link";
+import sql from 'better-sqlite3';
+const db = sql('example.db');
 
-function MealPage(params) {       
+function getUsers() {
+    return db.prepare('SELECT * FROM users').all();
+} 
+async function MealPage({ params }) {       
     
+    const users = await getUsers();
     return (    
         <div>
-            <h1>Meal Page - {params.slug}</h1>
+            <NavBar />
+            
+            <h1>111 Meal Page - {params.slug}</h1>
             <p>Welcome to the meal page! Here you can find delicious meal recipes and ideas.</p>
-            <p> <Link href="/meals">Go to Meals</Link></p>
-            <p> <Link href="/meals/share">Go to Share Meals</Link></p>
-            <p> <Link href="/community">Go to Community</Link></p>
+
+            <h3>Users List</h3>
+            <ul>
+                {
+                users.map((user) => {
+                        return <li key={user.id}> {user.name}  </li>
+                    })
+                }
+            </ul>
         </div>
     );
 }               

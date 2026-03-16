@@ -5,11 +5,11 @@ function MealsPage() {
     return (
         <div>
             <NavBar />
-            <h1>Meals Page Imp</h1>
+            <h1>Home Imp</h1>
             <p>Welcome to the meals page! Here you can find delicious meal recipes and ideas.</p>
-            <p> <Link href="/meals">Go to Meals</Link></p>
-            <p> <Link href="/meals/share">Go to Share Meals</Link></p>
-            <p> <Link href="/community">Go to Community</Link></p>
+            
+
+
         </div>
     );
 }
