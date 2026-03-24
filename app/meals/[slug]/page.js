@@ -6,14 +6,15 @@ const db = sql('example.db');
 function getUsers() {
     return db.prepare('SELECT * FROM users').all();
 } 
-async function MealPage({ params }) {       
+async function MealPage({ params }) {     
+    const result = await params;  
     
     const users = await getUsers();
     return (    
         <div>
             <NavBar />
             
-            <h1>111 Meal Page - {params.slug}</h1>
+            <h1>111 Meal Page - {result.slug}</h1>
             <p>Welcome to the meal page! Here you can find delicious meal recipes and ideas.</p>
 
             <h3>Users List</h3>
